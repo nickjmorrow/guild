@@ -1,0 +1,104 @@
+{
+ "id": "700000000000001",
+ "name": "Personal Trainer, Main Street",
+ "uuid": "00000000-0000-4000-8000-000000000011",
+ "jobId": "00000000-0000-4000-8000-000000000012",
+ "jobAdId": "00000000-0000-4000-8000-000000000013",
+ "defaultJobAd": true,
+ "refNumber": "REF0001A",
+ "company": {
+  "name": "Fitwell",
+  "identifier": "Fitwell"
+ },
+ "location": {
+  "city": "San Francisco",
+  "region": "CA",
+  "country": "us",
+  "remote": false,
+  "hybrid": false,
+  "latitude": "37.77",
+  "longitude": "-122.42",
+  "fullLocation": "San Francisco, CA, United States"
+ },
+ "customField": [
+  {
+   "fieldId": "f0",
+   "fieldLabel": "Location - Region",
+   "valueId": "00000000-0000-4000-8000-000000000100",
+   "valueLabel": "West"
+  },
+  {
+   "fieldId": "COUNTRY",
+   "fieldLabel": "Country/Region",
+   "valueId": "us",
+   "valueLabel": "United States"
+  },
+  {
+   "fieldId": "f2",
+   "fieldLabel": "Department",
+   "valueId": "00000000-0000-4000-8000-000000000102",
+   "valueLabel": "Club - Personal Training"
+  },
+  {
+   "fieldId": "f3",
+   "fieldLabel": "Brands",
+   "valueId": "00000000-0000-4000-8000-000000000103",
+   "valueLabel": "Fitwell"
+  }
+ ],
+ "releasedDate": "2026-10-21T20:40:11.311Z",
+ "creator": {
+  "name": "Jane Doe",
+  "avatarUrl": "https://example.test/avatar.jpg"
+ },
+ "postingUrl": "https://jobs.smartrecruiters.com/Fitwell/700000000000001-personal-trainer-main-street",
+ "applyUrl": "https://jobs.smartrecruiters.com/Fitwell/700000000000001-personal-trainer-main-street?oga=true",
+ "referralUrl": "https://example.test/external-referrals/company/Fitwell/publication/00000000-0000-4000-8000-000000000011",
+ "jobAd": {
+  "sections": {
+   "companyDescription": {
+    "title": "Company Description",
+    "text": "<p><strong>WHO WE ARE</strong></p><p>Fitwell is a made-up fitness company used only as test data. We run neighbourhood gyms and care about good coaching.</p>"
+   },
+   "jobDescription": {
+    "title": "Job Description",
+    "text": "<p>We are looking for energetic personal trainers to join the Fitwell team at our Main Street club in San Francisco.</p><p>You will coach members one-on-one, plan their programs and grow your own client base with the support of two managers.</p>"
+   },
+   "qualifications": {
+    "title": "Qualifications",
+    "text": "<ul><li>A recognized personal training certification</li><li>Current CPR/AED certification</li><li>Strong verbal and written communication skills</li></ul>"
+   },
+   "additionalInformation": {
+    "title": "Additional Information",
+    "text": "<p><strong>AS A MEMBER OF THE TEAM YOU WILL RECEIVE:</strong></p><ul><li>Competitive pay and benefits</li><li>Complimentary club membership</li></ul><p><strong>Pay Transparency: $40.00-$70.00/per session; ability to earn additional incentive bonuses</strong></p>"
+   }
+  }
+ },
+ "active": true,
+ "visibility": "PUBLIC",
+ "industry": {
+  "id": "health_wellness_fitness",
+  "label": "Health, Wellness And Fitness"
+ },
+ "function": {
+  "id": "other",
+  "label": "Other"
+ },
+ "department": {
+  "id": 660899,
+  "label": "Club - Personal Training"
+ },
+ "experienceLevel": {
+  "id": "not_applicable",
+  "label": "Not Applicable"
+ },
+ "typeOfEmployment": {
+  "id": "permanent",
+  "label": "Full-time"
+ },
+ "language": {
+  "code": "en",
+  "label": "English",
+  "labelNative": "English (US)"
+ }
+}

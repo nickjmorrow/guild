@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "Guild Finder",
+  "version": "0.1.0",
+  "description": "Fills job applications on Greenhouse, Lever, Ashby, Wellfound, JobAdder, Workday, iCIMS, Gem, SmartRecruiters, JazzHR and Workable. Never submits.",
+  "permissions": ["sidePanel", "activeTab", "scripting", "storage", "alarms"],
+  "host_permissions": [
+    "https://boards.greenhouse.io/*",
+    "https://job-boards.greenhouse.io/*",
+    "https://jobs.lever.co/*",
+    "https://jobs.ashbyhq.com/*",
+    "https://wellfound.com/*",
+    "https://apply.jobadder.com/*",
+    "https://www.workatastartup.com/*",
+    "https://*.myworkdayjobs.com/*",
+    "https://*.myworkdaysite.com/*",
+    "https://*.icims.com/*",
+    "https://jobs.gem.com/*",
+    "https://jobs.smartrecruiters.com/oneclick-ui/*",
+    "https://*.applytojob.com/*",
+    "https://apply.workable.com/*",
+    "http://127.0.0.1:4317/*"
+  ],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Guild Finder" },
+  "side_panel": { "default_path": "panel/panel.html" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://boards.greenhouse.io/*",
+        "https://job-boards.greenhouse.io/*",
+        "https://jobs.lever.co/*",
+        "https://jobs.ashbyhq.com/*",
+        "https://wellfound.com/*",
+        "https://apply.jobadder.com/*",
+        "https://www.workatastartup.com/*",
+        "https://*.myworkdayjobs.com/*",
+        "https://*.myworkdaysite.com/*",
+        "https://*.icims.com/*",
+        "https://jobs.gem.com/*",
+        "https://jobs.smartrecruiters.com/oneclick-ui/*",
+        "https://*.applytojob.com/*",
+        "https://apply.workable.com/*"
+      ],
+      "js": [
+        "content/common.js",
+        "content/greenhouse.js",
+        "content/lever.js",
+        "content/ashby.js",
+        "content/wellfound.js",
+        "content/jobadder.js",
+        "content/workatastartup.js",
+        "content/workday.js",
+        "content/icims.js",
+        "content/gem.js",
+        "content/smartrecruiters.js",
+        "content/jazzhr.js",
+        "content/workable.js",
+        "content/index.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

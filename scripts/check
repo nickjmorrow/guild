@@ -1,0 +1,25 @@
+#!/bin/sh
+# Everything a change must pass before it's done: Biome lint and format, types, then every test suite.
+# CI runs this same script.
+# Usage: scripts/check          (about half a minute)
+#        scripts/check --fast   (lint, format and types only)
+set -eu
+cd "$(dirname "$0")/.."
+
+step() { printf '\n==> %s\n' "$1"; }
+
+step "Lint and format (Biome; 'npm run fix' formats and fixes what it safely can)"
+npx biome check .
+
+step "Types (tsc over guild-finder/helper)"
+npx tsc -p .
+
+[ "${1:-}" = "--fast" ] && { printf '\nLint, format and types passed.\n'; exit 0; }
+
+step "Tests: job sweep and Apps Script"
+node --test scripts/ apps-script/
+
+step "Tests: guild-finder (helper and extension)"
+(cd guild-finder && npm test)
+
+printf '\nAll checks passed.\n'

@@ -1,0 +1,126 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #d2d2d7;
+  --card: #f5f5f7;
+  --accent: #0a64d8;
+  --accent-fg: #ffffff;
+  --warn-bg: #fff4d6;
+  --warn-fg: #7a5200;
+  --bad-bg: #fde7e7;
+  --bad-fg: #b3261e;
+  --add-bg: #e3f6e8;
+  --add-fg: #1b6b34;
+  --del-bg: #fde7e7;
+  --del-fg: #8f1d17;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1e;
+    --fg: #f2f2f7;
+    --muted: #a1a1a6;
+    --line: #3a3a3c;
+    --card: #2c2c2e;
+    --accent: #4c9bff;
+    --accent-fg: #0b1220;
+    --warn-bg: #3d3214;
+    --warn-fg: #ffd479;
+    --bad-bg: #43201e;
+    --bad-fg: #ff8a80;
+    --add-bg: #173a24;
+    --add-fg: #8fe0a8;
+    --del-bg: #43201e;
+    --del-fg: #ffa39b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 10px 12px 24px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+h2 { font-size: 14px; margin: 0; flex: 1; }
+h3 { font-size: 12px; margin: 8px 0 4px; }
+.title { font-weight: 600; font-size: 14px; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; margin: 4px 0; }
+.path { word-break: break-all; font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+
+header { display: flex; gap: 8px; align-items: flex-start; }
+#job { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+section, details { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 10px; }
+summary { cursor: pointer; color: var(--muted); }
+.section-head { display: flex; align-items: center; gap: 6px; }
+
+button {
+  font: inherit;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+button:disabled { opacity: 0.5; cursor: default; }
+
+input, textarea {
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 6px;
+  width: 100%;
+}
+textarea { resize: vertical; min-height: 90px; }
+.row { display: flex; gap: 6px; margin-top: 4px; }
+label { font-size: 12px; color: var(--muted); }
+
+.status { padding: 6px 8px; border-radius: 6px; background: var(--bad-bg); color: var(--bad-fg); margin: 8px 0 0; overflow-wrap: anywhere; }
+.status.ok { background: var(--add-bg); color: var(--add-fg); }
+.error { color: var(--bad-fg); overflow-wrap: anywhere; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 6px; table-layout: fixed; }
+th, td { text-align: left; vertical-align: top; padding: 3px 4px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+th { font-size: 11px; color: var(--muted); font-weight: 500; }
+th:nth-child(1) { width: 38%; }
+th:nth-child(3) { width: 18%; }
+tr.flag-skip td, tr.flag-empty td { background: var(--warn-bg); color: var(--warn-fg); }
+tr.flag-left td { background: var(--bad-bg); color: var(--bad-fg); }
+.flag { display: block; font-size: 11px; font-weight: 600; }
+.note { display: block; font-size: 11px; opacity: 0.85; }
+
+.role { background: var(--card); border-radius: 8px; padding: 6px 8px; margin-top: 6px; }
+.role-head { font-weight: 600; }
+.role ul { margin: 2px 0 4px; padding-left: 18px; }
+.role li { margin: 2px 0; }
+li.removed { background: var(--del-bg); color: var(--del-fg); text-decoration: line-through; }
+li.added { background: var(--add-bg); color: var(--add-fg); }
+li.removed::marker { content: "− "; }
+li.added::marker { content: "+ "; }
+.rejected li { margin: 2px 0; }
+.reason { color: var(--muted); }
+
+.card { background: var(--card); border-radius: 8px; padding: 8px; margin-top: 8px; }
+.card .q { font-weight: 600; margin-bottom: 4px; overflow-wrap: anywhere; }
+.card .tools { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.count { flex: 1; font-size: 11px; color: var(--muted); }
+.count.over { color: var(--bad-fg); font-weight: 600; }
+
+#job-inputs label { display: block; margin-top: 4px; }
+#job-inputs input, #job-inputs textarea { margin-top: 2px; }
+#jd-wrap { margin-top: 6px; }
+#jd-msg { margin: 2px 0; }
+
+#style-controls input[type="range"] { width: 100%; padding: 0; margin: 2px 0 0; }
+.range-ends { display: flex; justify-content: space-between; }

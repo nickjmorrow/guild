@@ -1,0 +1,7 @@
+# Example company list: employers in one industry that hire software engineers.
+# Format: Company | sub-area | board if probed. Add a board for a company to scripts/boards.json (or your gitignored scripts/boards.local.json).
+# Your own real list belongs in scripts/company-lists/healthcare.local.txt (gitignored).
+Epic Systems | EHR
+Medtronic | medtech
+Philips | medtech
+Veeva Systems | life-sciences software

@@ -1,0 +1,8 @@
+[
+  {"company": "Fastly", "ats": "greenhouse", "slug": "fastly"},
+  {"company": "Lyft", "ats": "greenhouse", "slug": "lyft"},
+  {"company": "New Relic", "ats": "greenhouse", "slug": "newrelic"},
+  {"company": "Pinterest", "ats": "greenhouse", "slug": "pinterest"},
+  {"company": "Spotify", "ats": "lever", "slug": "spotify"},
+  {"company": "Squarespace", "ats": "greenhouse", "slug": "squarespace"}
+]

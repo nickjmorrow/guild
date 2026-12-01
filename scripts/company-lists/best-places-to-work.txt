@@ -1,0 +1,9 @@
+# Example company list: companies from published "best places to work" lists that hire software engineers.
+# Format: Company | list(s). Add a board for a company to scripts/boards.json (or your gitignored scripts/boards.local.json).
+# Your own real list belongs in scripts/company-lists/best-places-to-work.local.txt (gitignored).
+Fastly | Example list 2026
+Lyft | Example list 2026
+New Relic | Example list 2026
+Pinterest | Example list 2026
+Spotify | Example list 2026
+Squarespace | Example list 2026

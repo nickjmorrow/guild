@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template for a nightly ops/backup.sh run. Replace __REPO__ (this repo's path), __HOME__ and __BACKUP_HOST__,
+     then copy it to ~/Library/LaunchAgents/com.example.guild-backup.plist and `launchctl bootstrap gui/$UID <that file>`. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.example.guild-backup</string>
+  <key>ProgramArguments</key><array><string>__REPO__/ops/backup.sh</string></array>
+  <key>EnvironmentVariables</key><dict><key>GUILD_BACKUP_HOST</key><string>__BACKUP_HOST__</string></dict>
+  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>3</integer><key>Minute</key><integer>45</integer></dict>
+  <key>StandardOutPath</key><string>__HOME__/Library/Logs/guild-backup.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/Library/Logs/guild-backup.log</string>
+</dict>
+</plist>

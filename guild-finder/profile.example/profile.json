@@ -1,0 +1,18 @@
+{
+  "firstName": "Jane",
+  "lastName": "Doe",
+  "preferredName": "Jane",
+  "email": "jane.doe@example.com",
+  "phone": "555-0100",
+  "linkedin": "https://www.linkedin.com/in/example",
+  "github": "https://github.com/example",
+  "portfolio": "https://example.com",
+  "city": "Springfield",
+  "state": "IL",
+  "country": "United States",
+  "workAuthorized": "Yes",
+  "needsSponsorship": "No",
+  "startDate": "Two weeks after offer",
+  "salary": null,
+  "howHeard": "Company website"
+}

@@ -1,0 +1,22 @@
+# Personal job-search material: kept on disk, never committed.
+/docs/
+sweeps/*
+!sweeps/.gitkeep
+.claude/skills/job-sweep/
+guild-finder/docs/superpowers/
+/CLAUDE.md
+guild-finder/specs/*
+!guild-finder/specs/README.md
+!guild-finder/specs/_template.md
+
+# Local settings (your pay floor, etc.): never committed.
+scripts/sweep.local.json
+scripts/boards.local.json
+scripts/company-lists/*.local.txt
+ops/backup-host
+
+# Local tool state and uploads
+.upload-tmp/
+guild-finder/.impeccable/
+
+node_modules/

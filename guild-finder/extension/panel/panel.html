@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guild Finder</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <div id="job">
+      <div id="job-role" class="title">No application page read yet</div>
+      <div id="job-company" class="muted"></div>
+    </div>
+    <button id="reload" type="button" title="Read this tab again">Reload</button>
+  </header>
+
+  <p id="status" class="status" role="status" hidden></p>
+
+  <section id="job-inputs" hidden>
+    <label for="company-input">Company</label>
+    <input id="company-input" type="text" autocomplete="off" spellcheck="false" placeholder="Company name">
+    <div id="jd-wrap" hidden>
+      <label for="jd-input">Job description</label>
+      <p id="jd-msg" class="muted small"></p>
+      <textarea id="jd-input" rows="8" placeholder="Paste the job description"></textarea>
+    </div>
+  </section>
+
+  <details id="settings">
+    <summary>Settings</summary>
+    <label for="token">Helper token</label>
+    <div class="row">
+      <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="from config.local.json">
+      <button id="test" type="button">Test</button>
+    </div>
+    <p id="settings-msg" class="muted small"></p>
+  </details>
+
+  <section id="fill">
+    <div class="section-head">
+      <h2>Fill</h2>
+      <button id="fill-plan" type="button">Plan</button>
+      <button id="fill-apply" type="button" class="primary" disabled>Apply</button>
+    </div>
+    <p id="fill-msg" class="muted small"></p>
+    <table id="fill-table" hidden>
+      <thead><tr><th>Field</th><th>Value</th><th>Source</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="resume">
+    <div class="section-head">
+      <h2>Resume</h2>
+      <button id="resume-propose" type="button">Propose</button>
+      <button id="resume-approve" type="button" class="primary" disabled>Approve &amp; attach</button>
+    </div>
+    <p id="resume-msg" class="muted small"></p>
+    <div id="resume-diff"></div>
+    <div id="resume-rejected"></div>
+    <p id="resume-path" class="small path" hidden></p>
+  </section>
+
+  <section id="questions">
+    <div class="section-head"><h2>Questions</h2></div>
+    <div id="style-controls">
+      <label for="concision">Length <span class="muted small" id="concision-val"></span></label>
+      <input id="concision" type="range" min="1" max="5" step="1" value="2">
+      <div class="range-ends muted small"><span>Shorter</span><span>Fuller</span></div>
+      <label for="casual">Tone <span class="muted small" id="casual-val"></span></label>
+      <input id="casual" type="range" min="1" max="5" step="1" value="4">
+      <div class="range-ends muted small"><span>Professional</span><span>Casual</span></div>
+    </div>
+    <p id="questions-msg" class="muted small"></p>
+    <div id="question-cards"></div>
+  </section>
+
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

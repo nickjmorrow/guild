@@ -1,0 +1,37 @@
+{
+ "id": 100001,
+ "title": "AI Engineer",
+ "url": "/companies/acmefreight/jobs/AbCd123-ai-engineer",
+ "applyUrl": "https://account.example.test/authenticate?continue=https%3A%2F%2Fwww.example.test%2Fapplication%3Fsignup_job_id%3D100001",
+ "location": "Los Angeles, CA, US / Remote (US)",
+ "askUs": true,
+ "type": "Full-time",
+ "role": "eng",
+ "roleSpecificType": "AI engineer",
+ "prettyRole": "Engineering",
+ "salaryRange": "$130K - $190K",
+ "equityRange": "",
+ "minExperience": "6+ years",
+ "minSchoolYear": null,
+ "visa": "US citizen/visa only",
+ "skills": [
+  "AI Agents"
+ ],
+ "isIncomplete": false,
+ "companyUrl": "/companies/acmefreight",
+ "companyLogoUrl": "https://example.test/logo.png",
+ "companyName": "AcmeFreight",
+ "companyBatchName": "S00",
+ "companyOneLiner": "Software for moving freight.",
+ "hiringManager": {
+  "id": 1,
+  "first_name": "Jane",
+  "last_name": "Doe",
+  "avatar_thumb": "https://example.test/avatar-thumb.jpg",
+  "avatar_medium": "https://example.test/avatar-medium.jpg"
+ },
+ "createdAt": "27 days",
+ "lastActive": "13 days",
+ "description": "### **About AcmeFreight**\n\n**AcmeFreight** is a made-up logistics software company used only as test data. Our platform shows shippers where their freight is and what it costs, in one place.\n\n### **The role**\n\nYou will build agent-based features that read shipping documents and flag problems. You work with product and design to ship small changes often.\n\n### **Requirements**\n\n- 6+ years of experience building production web services\n- Comfort with TypeScript and Python\n",
+ "interview_process": null
+}

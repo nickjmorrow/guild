@@ -1,0 +1,17 @@
+{
+  "name": "guild-finder",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:extension": "node scripts/build-extension.ts",
+    "pretest": "npm run build:extension",
+    "test": "node --test helper/ extension/"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.135.0"
+  },
+  "devDependencies": {
+    "linkedom": "^0.18.13",
+    "playwright": "^1.64.1"
+  }
+}

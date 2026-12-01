@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="gf-token" content="{{TOKEN}}">
+<meta name="color-scheme" content="dark">
+<title>Guild</title>
+<style>
+:root {
+  --ink: #eef1f7; --ink-2: #b9c0cf; --ink-3: #8a93a6;
+  --glass: rgba(11, 13, 21, 0.70); --glass-2: rgba(22, 25, 38, 0.72); --glass-hover: rgba(30, 34, 50, 0.80);
+  --line: rgba(255, 255, 255, 0.09); --line-2: rgba(255, 255, 255, 0.16);
+  --accent: #8fb8ff; --accent-ink: #0b1020; --accent-soft: rgba(143, 184, 255, 0.16);
+  --good: #7ee0b0; --good-soft: rgba(126, 224, 176, 0.14);
+  --warn: #ffc27a; --warn-soft: rgba(255, 194, 122, 0.14);
+  --bad: #ff8f9c; --bad-soft: rgba(255, 143, 156, 0.14);
+  --violet: #c4a8ff; --violet-soft: rgba(196, 168, 255, 0.15);
+  --body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --nums: ui-monospace, "SF Mono", Menlo, monospace;
+  --radius: 14px; --radius-sm: 9px;
+  --shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.65), 0 2px 6px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: #07080d; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink); font: 15px/1.5 var(--body);
+  /* Shown until (or instead of) the WebGL field: the same colors, held still. */
+  background:
+    radial-gradient(60vw 50vh at 12% 8%, rgba(239, 0, 143, 0.28), transparent 70%),
+    radial-gradient(55vw 55vh at 88% 18%, rgba(112, 56, 255, 0.30), transparent 70%),
+    radial-gradient(60vw 60vh at 70% 95%, rgba(110, 195, 244, 0.22), transparent 70%),
+    radial-gradient(45vw 45vh at 20% 85%, rgba(255, 186, 39, 0.16), transparent 70%),
+    #07080d;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: rgba(143, 184, 255, 0.35); color: #fff; }
+#field { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; display: block; opacity: 0; transition: opacity 1.6s cubic-bezier(.16, 1, .3, 1); }
+#field.on { opacity: 1; }
+.shell { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 28px 20px 80px; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-bottom: 22px; }
+.mark { font: 700 1.55rem/1 var(--display); letter-spacing: -0.03em; margin: 0; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5); }
+nav.tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%); box-shadow: var(--shadow); }
+.tab { font: 600 .9rem var(--body); color: var(--ink-2); background: none; border: 0; padding: 7px 16px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background .25s, color .25s; }
+.tab:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+.tab[aria-selected="true"] { color: var(--accent-ink); background: var(--ink); }
+.count { font: 600 .75rem var(--nums); font-variant-numeric: tabular-nums; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.10); }
+.tab[aria-selected="true"] .count { background: rgba(11, 16, 32, 0.12); }
+.count.alert { background: var(--warn); color: #241604; }
+#status { margin-left: auto; min-height: 1.4em; color: var(--ink-2); font-size: .88rem; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6); }
+
+.panel { background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius); backdrop-filter: blur(26px) saturate(150%); -webkit-backdrop-filter: blur(26px) saturate(150%); box-shadow: var(--shadow); padding: 22px 22px 26px; }
+.panel + .panel { margin-top: 18px; }
+.reload { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; padding: 10px 12px 10px 18px; background: var(--glass); border: 1px solid var(--accent-soft); border-radius: var(--radius); backdrop-filter: blur(26px) saturate(150%); -webkit-backdrop-filter: blur(26px) saturate(150%); box-shadow: var(--shadow); }
+.reload[hidden] { display: none; }
+.reload .grow { flex: 1; }
+[role="tabpanel"][hidden] { display: none; }
+h2 { font: 650 1.15rem/1.3 var(--display); letter-spacing: -0.015em; margin: 0 0 4px; }
+h3 { font: 600 .95rem var(--display); margin: 26px 0 10px; color: var(--ink); display: flex; align-items: baseline; gap: 10px; }
+h3:first-of-type { margin-top: 14px; }
+h3 .muted { font-weight: 400; }
+.lede { color: var(--ink-2); margin: 0 0 6px; max-width: 70ch; font-size: .92rem; }
+.muted { color: var(--ink-3); font-size: .88rem; }
+.list { display: grid; gap: 10px; }
+.empty { color: var(--ink-3); font-size: .9rem; margin: 4px 0; }
+
+.job { background: var(--glass-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px; display: grid; gap: 8px; transition: border-color .2s, background .2s; }
+article.job:hover { border-color: var(--line-2); background: var(--glass-hover); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.grow { flex: 1 1 260px; min-width: 0; }
+.title { font-weight: 650; }
+.company { color: var(--ink-2); }
+.fit { font: 650 .82rem var(--nums); font-variant-numeric: tabular-nums; padding: 3px 9px; border-radius: 7px; background: var(--good-soft); color: var(--good); white-space: nowrap; }
+.fit.mid { background: var(--warn-soft); color: var(--warn); }
+.fit.low { background: var(--bad-soft); color: var(--bad); }
+.pill { font-size: .78rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); white-space: nowrap; }
+.reason { color: var(--ink-2); font-size: .9rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tag { font-size: .8rem; padding: 2px 9px; border-radius: 6px; background: var(--violet-soft); color: var(--violet); }
+.note { font-size: .9rem; color: var(--warn); }
+.sweep-issues { margin: 6px 0 0; padding-left: 18px; color: var(--warn); font-size: .9rem; }
+.sweep-issues:empty { display: none; }
+details summary { cursor: pointer; color: var(--ink-2); font-size: .88rem; width: fit-content; }
+details summary:hover { color: var(--ink); }
+.changes { margin: 6px 0 0; padding-left: 20px; font-size: .9rem; color: var(--ink-2); }
+.pdf { width: 100%; height: 80vh; border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: #fff; }
+
+a.button, button.button { font: 600 .86rem var(--body); padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.05); color: var(--ink); cursor: pointer; text-decoration: none; white-space: nowrap; transition: background .2s, border-color .2s, transform .15s; }
+a.button:hover, button.button:hover { background: rgba(255, 255, 255, 0.11); border-color: rgba(255, 255, 255, 0.24); }
+a.button:active, button.button:active { transform: translateY(1px); }
+.button.primary { background: var(--ink); color: var(--accent-ink); border-color: var(--ink); }
+.button.primary:hover { background: #fff; border-color: #fff; }
+button:disabled { opacity: .5; cursor: progress; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input, select, textarea { font: inherit; color: var(--ink); background: rgba(0, 0, 0, 0.28); border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 9px; min-width: 0; caret-color: var(--accent); }
+input::placeholder, textarea::placeholder { color: var(--ink-3); }
+input:hover, select:hover, textarea:hover { border-color: rgba(255, 255, 255, 0.26); }
+/* The native arrow sits wherever the widest option ends; ours sits a fixed step after the padding. */
+select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 28px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23b9c0cf' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 10px 6px; }
+select option { color: var(--ink); background: #161926; }
+input[type="date"]::-webkit-calendar-picker-indicator { opacity: .55; cursor: pointer; transition: opacity .2s; }
+input[type="date"]:hover::-webkit-calendar-picker-indicator { opacity: .9; }
+.answer-row input, .answer-row select { flex: 1 1 220px; }
+.value { font-size: .9rem; padding: 2px 9px; border-radius: 6px; background: var(--good-soft); color: var(--good); }
+.replaces { font-size: .85rem; color: var(--warn); }
+.grouped { font-size: .85rem; color: var(--ink-3); display: grid; gap: 2px; }
+.grouped .split { font: 600 .8rem var(--body); padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; }
+.grouped .split:hover { text-decoration: underline; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 12px; }
+.toolbar input[type="search"] { flex: 1 1 240px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 600 .82rem var(--body); color: var(--ink-2); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.chip:hover { color: var(--ink); border-color: var(--line-2); }
+.chip[aria-pressed="true"] { color: var(--accent-ink); background: var(--ink); border-color: var(--ink); }
+.table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th { text-align: left; font: 600 .78rem var(--body); color: var(--ink-3); letter-spacing: .02em; padding: 10px 12px; background: rgba(0, 0, 0, 0.25); position: sticky; top: 0; white-space: nowrap; }
+td { padding: 8px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+tr.app:hover td { background: rgba(255, 255, 255, 0.03); }
+td.date input { width: 9.6rem; font-family: var(--nums); font-variant-numeric: tabular-nums; font-size: .85rem; }
+/* A stage hugs its word, like a status pill, so the arrow follows the text. */
+td.stage select { font-size: .85rem; font-weight: 600; field-sizing: content; }
+td.status input { width: 100%; min-width: 11rem; font-size: .85rem; }
+td.comp input { width: 100%; min-width: 10rem; font-size: .85rem; font-variant-numeric: tabular-nums; }
+td.role a { color: var(--ink); text-decoration-color: rgba(255, 255, 255, 0.3); text-underline-offset: 3px; font-weight: 600; }
+td.role a:hover { text-decoration-color: var(--accent); }
+.stage-submitted { color: var(--accent); } .stage-interviewing { color: var(--violet); } .stage-offer { color: var(--good); }
+.stage-rejected { color: var(--bad); } .stage-skipped { color: var(--ink-3); }
+tr.more td { background: rgba(0, 0, 0, 0.18); }
+.more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 18px; }
+.more-grid label { display: grid; gap: 4px; font-size: .8rem; color: var(--ink-3); }
+.more-grid .wide { grid-column: 1 / -1; }
+.more-grid textarea { min-height: 5.5rem; resize: vertical; line-height: 1.45; }
+/* As tall as the row's fields, so its text lines up with theirs. */
+.expand { font: 500 .85rem/1.5 var(--body); background: none; border: 1px solid transparent; color: var(--ink-3); cursor: pointer; padding: 5px 10px; border-radius: 8px; white-space: nowrap; transition: background .2s, color .2s; }
+.expand:hover { color: var(--ink); background: rgba(255, 255, 255, 0.07); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+td.status input:not(:focus):placeholder-shown { border-color: transparent; background: rgba(0, 0, 0, 0.14); }
+
+.gap-list { display: grid; gap: 6px; }
+.gap { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 9px 14px; border-radius: var(--radius-sm); background: var(--glass-2); border: 1px solid var(--line); }
+.gap-bar { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #ef008f, #7038ff 50%, #6ec3f4); margin-top: 6px; transform-origin: left; }
+.gap-count { font: 600 .85rem var(--nums); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* Narrow windows and phones: each application becomes a small card instead of a row too wide to fit. */
+@media (max-width: 1040px) {
+  .table-wrap { overflow: visible; border: 0; }
+  table, tbody, tr, td { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  tr.app { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; padding: 14px; margin-top: 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--glass-2); }
+  tr.app td { border: 0; padding: 0; }
+  tr.app td.role { grid-column: 1 / -1; }
+  tr.app td[data-label]::before { content: attr(data-label); display: block; font-size: .75rem; color: var(--ink-3); margin-bottom: 3px; }
+  td.date input, td.stage select, td.status input, td.comp input { width: 100%; min-width: 0; }
+  tr.more { margin-top: -6px; }
+  tr.more td { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--radius-sm) var(--radius-sm); padding: 14px; }
+}
+@media (max-width: 640px) {
+  .shell { padding: 18px 12px 60px; }
+  .panel { padding: 16px 14px 20px; }
+  nav.tabs { width: 100%; overflow-x: auto; scrollbar-width: none; }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab { padding: 7px 8px; gap: 5px; font-size: .85rem; flex: 1 0 auto; justify-content: center; }
+  .tab .count { padding: 1px 6px; }
+  /* Too narrow for a note and a pay range side by side. */
+  tr.app td.status, tr.app td.comp { grid-column: 1 / -1; }
+  #status { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #field { transition: none; }
+  * { transition-duration: 0s !important; }
+}
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="shell">
+  <div class="reload" id="reload" role="status" hidden>
+    <span class="grow">Guild was updated.</span>
+    <button class="button primary" id="reload-now" type="button">Reload now</button>
+  </div>
+  <header>
+    <h1 class="mark">Guild</h1>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" id="tab-today" aria-controls="panel-today" data-tab="today">Today <span class="count" id="count-today"></span></button>
+      <button class="tab" role="tab" id="tab-history" aria-controls="panel-history" data-tab="history">History <span class="count" id="count-history"></span></button>
+      <button class="tab" role="tab" id="tab-answers" aria-controls="panel-answers" data-tab="answers">Answers <span class="count" id="count-answers"></span></button>
+      <button class="tab" role="tab" id="tab-gaps" aria-controls="panel-gaps" data-tab="gaps">Gaps</button>
+    </nav>
+    <span id="status" aria-live="polite"></span>
+  </header>
+
+  <main>
+    <section id="panel-today" role="tabpanel" aria-labelledby="tab-today">
+      <div class="panel">
+        <div class="row">
+          <span class="grow"><h2>Sweep</h2><p class="lede" id="sweep-when"></p></span>
+          <a class="button primary" id="run-sweep" title="Opens a Claude Code session with the sweep prompt typed in; press Enter to start">Run sweep</a>
+        </div>
+        <ul class="sweep-issues" id="sweep-issues"></ul>
+      </div>
+      <div class="panel">
+        <h2>Ready to apply</h2>
+        <p class="lede">Healthcare first, then other mission roles, then the rest; best fit first within each. Open a job and the form fills itself; review it, then submit.</p>
+        <div class="list" id="ready"></div>
+        <p class="muted" id="more-ready"></p>
+        <div id="unscored-block" hidden><h3>Ready, no fit score</h3><div class="list" id="unscored"></div></div>
+      </div>
+      <div class="panel">
+        <h2>Blocked</h2>
+        <p class="lede">Waiting on an answer from you. Answer it in Answers and the job prepares again.</p>
+        <div class="list" id="blocked"></div>
+        <p class="muted" id="preparing"></p>
+      </div>
+    </section>
+
+    <section id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+      <div class="panel">
+        <h2>Applications</h2>
+        <p class="lede">Every application, newest first. Edit a stage, date or note and it saves right away.</p>
+        <div class="toolbar">
+          <input type="search" id="history-search" placeholder="Search company, role, notes" aria-label="Search applications">
+          <div class="chips" id="history-stages" role="group" aria-label="Filter by stage"></div>
+          <button class="button" id="check-email" type="button" title="Search Gmail now for application confirmations and rejections, and add or update applications from them">Check email</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Role</th><th>Applied</th><th>Stage</th><th>Status note</th><th>Comp</th><th><span class="visually-hidden">Details</span></th></tr></thead>
+            <tbody id="history-rows"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="history-empty" hidden>No applications match.</p>
+      </div>
+    </section>
+
+    <section id="panel-answers" role="tabpanel" aria-labelledby="tab-answers" hidden>
+      <div class="panel">
+        <h2>Answers</h2>
+        <p class="lede">Approved answers fill forms automatically. Questions nobody could answer land in Needed; what you type on a form comes back as a candidate.</p>
+        <h3>Needed</h3><div class="list" id="needed"></div>
+        <h3>Candidates</h3><div class="list" id="candidates"></div>
+        <h3>Approved</h3><div class="list" id="approved"></div>
+      </div>
+    </section>
+
+    <section id="panel-gaps" role="tabpanel" aria-labelledby="tab-gaps" hidden>
+      <div class="panel">
+        <h2>Gaps</h2>
+        <p class="lede">What postings ask for that your facts ledger can't back, by how many postings asked.</p>
+        <div class="gap-list" id="gap-list"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script type="module" src="/app/field.js"></script>
+<script type="module" src="/app/app.js"></script>
+</body>
+</html>

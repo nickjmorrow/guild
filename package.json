@@ -1,0 +1,13 @@
+{
+  "name": "guild",
+  "private": true,
+  "scripts": {
+    "check": "scripts/check",
+    "fix": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  }
+}

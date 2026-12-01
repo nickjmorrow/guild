@@ -1,0 +1,6 @@
+# Commits that only reformat code or apply mechanical lint fixes; git blame skips them
+# (git config blame.ignoreRevsFile .git-blame-ignore-revs).
+# Format with Biome
+993ddc49ca0e0b3cd0e14eb476b8dcbd603b7ef3
+# Biome safe lint fixes
+598299ec98168a207367113512c6edce81f632a2

@@ -1,0 +1,47 @@
+{
+ "jobPostingInfo": {
+  "id": "00000000000000000000000000000001",
+  "title": "Medical Economist",
+  "jobDescription": "<p style=\"text-align:left\"><u><b>Job Description</b></u></p><p><i><b>A bit about this role: </b></i></p><br /><p>The Medical Economist analyzes medical cost trends and supports contract strategy for a health plan. This is a made-up posting used only as test data.</p><p>You will model reimbursement scenarios, work with finance and engineering partners, and report findings to leadership.</p><p><br /><i><b>Your responsibilities will include: </b></i></p><ul><li>Build cost and utilization models</li><li>Evaluate provider contract proposals</li><li>Present trends and recommendations</li></ul><p>Qualifications: 5+ years of analytics experience.</p>",
+  "location": "Remote USA",
+  "postedOn": "Posted Yesterday",
+  "startDate": "2026-10-20",
+  "timeType": "Full time",
+  "jobReqId": "R3769",
+  "jobPostingId": "Medical-Economist_R3769",
+  "jobPostingSiteId": "Summit",
+  "country": {
+   "descriptor": "United States of America",
+   "id": "00000000000000000000000000000002"
+  },
+  "canApply": true,
+  "posted": true,
+  "includeResumeParsing": true,
+  "jobRequisitionLocation": {
+   "descriptor": "Springfield Office",
+   "country": {
+    "descriptor": "United States of America",
+    "id": "00000000000000000000000000000002",
+    "alpha2Code": "US"
+   }
+  },
+  "externalUrl": "https://summit.wd1.myworkdayjobs.com/Summit/job/Remote-USA/Medical-Economist_R3769",
+  "questionnaireId": "00000000000000000000000000000003",
+  "supplementaryQuestionnaireId": "00000000000000000000000000000004"
+ },
+ "hiringOrganization": {
+  "name": "Summit Health Services, Inc",
+  "url": ""
+ },
+ "similarJobs": [
+  {
+   "title": "Pricing Actuary",
+   "externalPath": "/job/Remote-USA/Pricing-Actuary_R3766",
+   "timeType": "Full time",
+   "locationsText": "Remote USA",
+   "postedOn": "Posted 2 Days Ago",
+   "startDate": "2026-10-19"
+  }
+ ],
+ "userAuthenticated": false
+}

@@ -1,0 +1,10 @@
+{
+  "ledgerPath": "~/notes/resume facts ledger.md",
+  "resumeDir": "~/resume",
+  "outDir": "~/resume/tailored",
+  "guildDir": "~/Projects/guild",
+  "guildNotesPath": "~/Projects/guild/docs/notes.md",
+  "excluded": [],
+  "maxPages": 2,
+  "port": 4317
+}

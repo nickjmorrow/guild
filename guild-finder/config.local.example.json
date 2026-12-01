@@ -1,0 +1,9 @@
+{
+  "token": "replace-with-a-long-random-string",
+  "extensionId": "replace-with-chrome-extension-id",
+  "ledgerPath": "/path/to/resume facts ledger.md",
+  "resumeDir": "/path/to/resume",
+  "outDir": "/path/to/resume/tailored",
+  "excluded": ["skills or employers tailored resumes must never claim"],
+  "extraJobSiteMatches": ["https://careers.example.com/jobs/*"]
+}

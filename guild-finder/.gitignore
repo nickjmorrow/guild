@@ -1,0 +1,8 @@
+node_modules/
+profile/
+config.local.json
+*.pdf
+.superpowers/
+cache/
+data/
+extension/manifest.json
